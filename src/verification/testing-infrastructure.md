@@ -2,8 +2,8 @@
 
 ## Sample
 
-- **Location:** [`.github/workflows/ci.yml`](https://github.com/grinnell-csc324-fall-2026/fakeletterboxd/blob/main/.github/workflows/ci.yml); my fix is commit `3337462` on the `fix-ci` branch (not yet merged).
-- **My contribution:** Lui-Lop added the original CI workflow (PR #18) and miaphoebe adjusted it (PR #36). I made the fix that makes CI work on every branch, which Claude Code helped implement.
+- The sample is [`.github/workflows/ci.yml`](https://github.com/grinnell-csc324-fall-2026/fakeletterboxd/blob/main/.github/workflows/ci.yml), and my fix is commit `3337462` on the `fix-ci` branch, which isn't merged yet.
+- Luis added the original CI workflow (PR #18) and Mia adjusted it (PR #36), and I made the fix that makes CI work on every branch, which Claude Code helped implement.
 
 ```yaml
 # Branches without the Flutter app (docs, database) skip the Flutter steps.
@@ -16,8 +16,8 @@
 
 ## Discussion
 
-- **One click:** `flutter test` (or the VS Code Testing panel) runs the whole suite, and `flutter analyze` checks the code statically.
-- **Automatic:** GitHub Actions runs analyze and test on every push and pull request.
-- **The problem I hit:** CI failed on branches that had no Flutter app yet (like my database branches) and on branches missing `.env`, which `pubspec.yaml` requires as an asset.
-- **How my fix helps:** CI now detects whether the branch contains the app and creates a placeholder `.env`, so failures mean real problems instead of noise.
-- **Saved work:** _(describe a specific time CI or the test suite caught a bug for you or the team.)_
+- I can run the whole test suite with `flutter test` (or the VS Code Testing panel) and check the code statically with `flutter analyze`.
+- GitHub Actions runs the analysis and tests automatically on every push and pull request.
+- I found that CI failed on branches without the Flutter app (like my database branches) and on branches missing `.env`, which `pubspec.yaml` requires as an asset.
+- My fix has CI check whether the branch contains the app and create a placeholder `.env`, so a failure now means a real problem instead of noise.
+- _(Describe a specific time CI or the test suite caught a bug for me or the team.)_

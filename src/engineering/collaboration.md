@@ -2,17 +2,17 @@
 
 ## Sample
 
-- **Location:** see each instance below.
-- **My contribution:** described per instance.
+- The four instances below are my samples.
+- I describe my contribution in each instance.
 
 ## Instances
 
-1. **Pull request: PR #37, "Menu scraper".** I filed and merged the Nutrislice sync (`d2cb503`). _(Describe any discussion or feedback on it.)_
-2. **Bug: CI failing on non-app branches.** I found and fixed it in `3337462` on `fix-ci`. _(Add the issue or PR number once it's filed.)_
-3. **Code review:** WIP
-4. **Supabase onboarding for teammates:** my setup guide (`c09fb8e`) required back-and-forth to get everyone linked to the shared project. _(Add details.)_
+1. I filed and merged PR #37, "Menu scraper", which added the Nutrislice sync (`d2cb503`). _(Describe any discussion or feedback on it.)_
+2. I found and fixed a bug where CI failed on branches without the app, in commit `3337462` on `fix-ci`. _(Add the issue or PR number once it's filed.)_
+3. My code review instance is still a work in progress.
+4. I wrote a Supabase setup guide (`c09fb8e`) and worked back and forth with my teammates to get everyone linked to the shared project. _(Add details.)_
 
 ## Discussion
 
-- **Why we had to talk:** the backend and front-end were built in parallel, so table and view names had to be agreed on before the app could read data.
-- **Difficulties:** _(any disagreements or miscommunication, and how you resolved them.)_
+- We had to communicate because I built the backend while my teammates built the front-end in parallel, so we needed to agree on table and view names before the app could read data.
+- _(Any disagreements or miscommunication, and how I resolved them.)_
