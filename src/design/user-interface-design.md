@@ -3,7 +3,8 @@
 ## Sample
 
 - **Location:** the profile screen (on my `profile-screen` branch, not yet pushed): `lib/profile/profile_screen.dart` (favorite slots, lines 255–316; expandable history with sort chips, lines 337–401) and `lib/profile/rating_histogram.dart`.
-- **My contribution:** I designed the screen (Letterboxd-style top four, rating distribution, expandable history with sorting).
+- **My contribution:** I designed the screen (Letterboxd-style top four, rating distribution, expandable history with sorting), and Claude Code helped implement it.
+
 ## Discussion
 
 - **Platform guidelines:** it uses Material 3 components throughout (cards, choice chips, bottom sheets, snackbars) with the app's existing green and orange colors.

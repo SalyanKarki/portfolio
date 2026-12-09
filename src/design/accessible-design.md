@@ -3,7 +3,7 @@
 ## Sample
 
 - **Location:** `lib/profile/rating_histogram.dart` (on my `profile-screen` branch, not yet pushed): each bar is wrapped in `Semantics` (lines 40–46), and the caption under the chart repeats the data as text.
-- **My contribution:** I designed the profile screen.
+- **My contribution:** I designed the profile screen, and Claude Code helped implement it.
 
 ```dart
 child: Semantics(
