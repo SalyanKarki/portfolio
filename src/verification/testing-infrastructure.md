@@ -3,7 +3,7 @@
 ## Sample
 
 - **Location:** [`.github/workflows/ci.yml`](https://github.com/grinnell-csc324-fall-2026/fakeletterboxd/blob/main/.github/workflows/ci.yml); my fix is commit `3337462` on the `fix-ci` branch (not yet merged).
-- **My contribution:** Lui-Lop added the original CI workflow (PR #18) and miaphoebe adjusted it (PR #36). I wrote the fix that makes CI work on every branch, with help from Claude Code (AI), as noted in the commit's co-author line.
+- **My contribution:** Lui-Lop added the original CI workflow (PR #18) and miaphoebe adjusted it (PR #36). I made the fix that makes CI work on every branch, which Claude Code helped implement.
 
 ```yaml
 # Branches without the Flutter app (docs, database) skip the Flutter steps.

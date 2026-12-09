@@ -3,7 +3,7 @@
 ## Sample
 
 - **Location:** the profile feature I added (on my `profile-screen` branch, not yet pushed): `lib/profile/profile_data.dart` (178 lines), `lib/profile/profile_screen.dart` (504 lines) and `lib/profile/rating_histogram.dart` (108 lines).
-- **My contribution:** I specified the profile feature and directed its implementation, which Claude Code (AI) generated. _(Adjust to describe exactly what you wrote, tested or reviewed.)_
+- **My contribution:** I designed the profile feature, which Claude Code helped implement.
 
 ## Discussion
 
