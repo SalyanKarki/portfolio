@@ -25,7 +25,6 @@
 
 - [Advanced development]()
   - [Domain-specific architecture](development/domain-specific-architecture.md)
-  - [Security](development/security.md)
 - [Advanced verification]()
   - [Testing technologies](verification/testing-technologies.md)
 - [Advanced design]()
