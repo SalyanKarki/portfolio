@@ -2,16 +2,25 @@
 
 ## Sample
 
-- The sample is my threat model, [`docs/threat-model.md`](https://github.com/grinnell-csc324-fall-2026/fakeletterboxd/blob/threat-model/docs/threat-model.md) on my `threat-model` branch, which decides what the security tests in [`supabase/tests/security_check.sql`](https://github.com/grinnell-csc324-fall-2026/fakeletterboxd/blob/threat-model/supabase/tests/security_check.sql) check.
-- I did the threat modeling for the whole app, and Claude Code helped implement the tests.
+- The sample is my database coverage report, [`tool/db_coverage.dart`](https://github.com/grinnell-csc324-fall-2026/fakeletterboxd/blob/threat-model/tool/db_coverage.dart) on my `threat-model` branch, which measures how much of our database the SQL tests in `supabase/tests` reach.
+- I designed what the report counts and how it decides coverage, and Claude Code helped implement it.
+
+```text
+Summary
+  Policies           7/20 (35%)
+  Functions          5/8 (63%)
+  Triggers           4/4 (100%)
+  Views              0/4 (0%)
+  Check constraints  1/4 (25%)
+  Total              17/40 (43%)
+```
 
 ## Discussion
 
-- I used threat modeling as my testing strategy for the backend, because the app's security lives in the database and a normal feature test wouldn't show whether a student could break the rules.
-- I started by mapping the surface area, and found that the app ships a public Supabase key, so anyone can skip the app and call the database directly, which means the database's row level security, grants and triggers are the only real boundary.
-- I listed every point of interaction, including sign-up, rating through `rate_serving`, the rating totals, reviews, the profile and top four, the menu tables, the `sync-menu` function and the data cached on the phone.
-- I wrote each threat as an actor, an action, an asset and an objective, such as "a signed-in student edits another student's ratings to change their history", and found 15 threats in total.
-- I triaged each threat as mitigated, open or accepted, and gave each open threat a priority and a fix, starting with unlimited anonymous ratings.
-- I turned every mitigated threat that the database enforces into a test, so the tests cover one student changing another's ratings, reviews, top four or username, writing the rating totals directly, signing up without a Grinnell email, saving an out-of-range rating, and signed-out visitors reading private data.
-- I tested each threat as an attack that should fail, instead of checking that the feature works, because a security rule is only proven when the attack is actually blocked.
-- I chose this strategy because it tells me which tests matter most, so my testing time goes to the places where a mistake would hurt students the most.
+- I used code coverage as my testing strategy for the database, because our app's rules live in SQL migrations, and `flutter test --coverage` can't see any of them.
+- Line coverage doesn't fit SQL well, so I measured coverage over the pieces of the database that hold its logic: row level security policies, functions, triggers, views and check constraints.
+- I decided a policy only counts as covered when a test runs its command on its table as one of its roles, since the database owner skips row level security and wouldn't actually test the policy.
+- A trigger counts when a test runs one of its events on its table, a function counts when a test calls it or its trigger fires, a view counts when a test reads it, and a check constraint counts when a test expects it to reject a value.
+- The report showed that the tests cover 17 of the 40 pieces (43%), including every trigger and every policy that controls writing data, which are the ones that protect students' ratings, reviews and top fours.
+- It also showed what isn't covered, which is mostly the public read policies and views, plus the username, review length and top four position checks, so those are the next tests to write.
+- I chose this strategy because it turns "is the database tested?" into a list of exactly which rules have a test, so I can spend testing time on the rules that matter most instead of guessing.
